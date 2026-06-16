@@ -1,0 +1,35 @@
+﻿@import "tailwindcss";
+
+:root {
+  --background: #060814;
+  --foreground: #e2e8f0;
+  --surface: #07101a;
+  --surface-alt: #0b1522;
+  --accent-green: #10b981;
+  --accent-cyan: #06b6d4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
