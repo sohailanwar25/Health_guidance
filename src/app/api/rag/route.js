@@ -2,7 +2,7 @@
 
 // Hard-coded key for immediate testing ONLY
 // ⚠️ WARNING: Please DELETE this key from Groq console after your project presentation!
-const GROQ_API_KEY = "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"; 
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
 let medicalContext = "";
 
@@ -20,7 +20,7 @@ export async function POST(req) {
     const injectedContext = typeof context === 'string' && context.trim() ? context : medicalContext;
 
     // 2. Check Query Payload
-    if (!query) {
+    if (!query) {a
       return NextResponse.json(
         { error: 'Missing query payload.' },
         { status: 400 }
@@ -47,7 +47,7 @@ export async function POST(req) {
           'Authorization': `Bearer ${GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-20b',
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: query },
